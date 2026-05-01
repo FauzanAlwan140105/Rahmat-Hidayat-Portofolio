@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Rahmat Hidayat</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #111111;
+            --ink: #e2e8f0;
+            --muted: #94a3b8;
+            --primary: #d4af37;
+            --accent: #facc15;
+            --card: rgba(30, 41, 59, 0.5);
+            --line: rgba(255, 255, 255, 0.1);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --soft-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            --blur: blur(16px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Manrope", sans-serif;
+            background: linear-gradient(135deg, #111111 0%, #1a1a24 50%, #0a0f18 100%);
+            color: #e2e8f0;
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Playfair Display", serif;
+            letter-spacing: -0.02em;
+        }
+
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            width: min(1200px, 90%);
+            margin: 0 auto;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+            z-index: 0;
+            transition: transform 1s ease-out;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(212, 175, 55, 0.4);
+            top: -150px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 600px;
+            height: 600px;
+            background: rgba(30, 58, 138, 0.4);
+            bottom: -300px;
+            right: -150px;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border-bottom: 1px solid var(--line);
+            z-index: 1000;
+        }
+
+        .nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            gap: 16px;
+            flex-wrap: nowrap;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 22px;
+            font-weight: 500;
+            color: var(--muted);
+            flex-wrap: nowrap;
+            justify-content: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav__links a {
+            position: relative;
+            padding-bottom: 4px;
+            white-space: nowrap;
+        }
+
+        .nav__cta { white-space: nowrap; }
+
+        .nav__toggle {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(15, 23, 42, 0.8);
+            color: #f8fafc;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .nav__toggle:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .nav__toggle i { color: var(--primary); }
+
+        .nav__mobile {
+            border-top: 1px solid var(--line);
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+        }
+
+        .nav__mobile[hidden] { display: none; }
+
+        .nav__mobile-inner {
+            padding: 10px 0 18px;
+            display: grid;
+            gap: 6px;
+        }
+
+        .nav__mobile-link {
+            padding: 12px 10px;
+            border-radius: 14px;
+            color: var(--muted);
+            font-weight: 700;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav__mobile-link:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--primary);
+            padding-left: 15px;
+        }
+
+        .nav__mobile-cta {
+            width: 100%;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .nav__links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #facc15);
+            transition: width 0.3s ease;
+        }
+
+        .nav__links a:hover::after,
+        .nav__links a.active::after { width: 100%; }
+
+        @media (max-width: 1100px) {
+            .nav__links {
+                gap: 16px;
+                font-size: 0.95rem;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn--solid {
+            background: linear-gradient(to right, #d4af37, #b4912c);
+            color: #0f172a;
+            border: 1px solid transparent;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .btn--solid:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(to right, #facc15, #d4af37);
+        }
+
+        .btn--ghost {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: rgba(212, 175, 55, 0.05);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .btn--ghost:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateY(-2px);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .hero {
+            padding: clamp(96px, 12vh, 132px) 0 88px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero__title {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            margin-bottom: 16px;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .hero__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        
+        .chip:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+            color: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .photo {
+            position: relative;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 300px 300px 20px 20px;
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+        
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 300px 300px 20px 20px;
+            transition: opacity 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+        
+        .photo img[src=""] {
+           display: none;
+        }
+
+        .photo__badge {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.8);
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            backdrop-filter: blur(8px);
+            z-index: 3;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo__initials {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            z-index: 1;
+        }
+
+        .photo__hint {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+            z-index: 1;
+        }
+
+        .info-card {
+            margin-top: -40px;
+            position: relative;
+            z-index: 5;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(0);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .info-list span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .section {
+            padding: 90px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section--alt {
+            background: rgba(15, 23, 42, 0.4);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section__title {
+            font-size: clamp(2rem, 3.5vw, 2.9rem);
+            margin-bottom: 10px;
+        }
+
+        .section__note {
+            max-width: 520px;
+            color: var(--muted);
+        }
+
+        .section__header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 42px;
+        }
+
+        .section__header--split {
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section__header.centered {
+            text-align: center;
+            align-items: center;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 48px;
+        }
+
+        .section__body p { margin-bottom: 16px; color: var(--muted); }
+
+        .value-box {
+            margin-top: 32px;
+            padding: 36px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, transparent);
+        }
+
+        .value-box h4 { 
+            font-size: 1.2rem; 
+            margin-bottom: 12px; 
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .value-box ul { list-style: none; color: #cbd5e1; }
+        .value-box li { 
+            margin-bottom: 10px; 
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+        
+        .value-box li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .timeline {
+            list-style: none;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            padding-left: 30px;
+            display: grid;
+            gap: 28px;
+        }
+
+        .timeline__item {
+            position: relative;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 26px;
+            border: 1px solid var(--line);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .timeline__item:hover {
+            transform: translateX(5px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .timeline__dot {
+            position: absolute;
+            left: -40px;
+            top: 28px;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #facc15, #d4af37);
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px rgba(15, 23, 42, 1), 0 0 15px rgba(212, 175, 55, 0.6);
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline__item:hover .timeline__dot {
+            transform: scale(1.2);
+        }
+
+        .timeline__title {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .timeline__meta {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom right, rgba(212, 175, 55, 0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card__icon {
+            width: 56px;
+            height: 56px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(30, 41, 59, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card__meta {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card--accent {
+            border-top: 4px solid var(--primary);
+        }
+
+        .card__tag {
+            display: inline-flex;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            color: #0f172a;
+            background: linear-gradient(135deg, #d4af37, #facc15);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            color: var(--primary);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card__link::after {
+            content: "\f061";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover .card__link {
+            color: var(--accent);
+        }
+        
+        .card:hover .card__link::after {
+            transform: translateX(5px);
+        }
+
+        .badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .badge {
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 1rem;
+            color: #f8fafc;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .badge:hover {
+            transform: translateY(-3px) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.2);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 1));
+        }
+        
+        .badge::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 0.9em;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .testimonial {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 36px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            font-style: italic;
+            color: #e2e8f0;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(8px);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 6rem;
+            color: rgba(212, 175, 55, 0.1);
+            font-family: "Playfair Display", serif;
+            z-index: -1;
+            transition: color 0.4s ease;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .testimonial:hover::before {
+            color: rgba(212, 175, 55, 0.2);
+        }
+
+        .testimonial__author {
+            margin-top: 24px;
+            font-style: normal;
+            color: #f8fafc;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 16px;
+        }
+
+        .testimonial__author span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .contact {
+            background: linear-gradient(140deg, #0a0f18, #1e293b);
+            color: #f8fafc;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact .section__note { color: rgba(248, 250, 252, 0.6); }
+        .contact .eyebrow { color: var(--primary); }
+
+        .contact__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 36px;
+            align-items: center;
+        }
+
+        .contact__list {
+            margin: 22px 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .contact__list a, .contact__list span {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #f8fafc;
+            font-weight: 500;
+        }
+
+        .contact__actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .contact .btn--solid {
+            background: var(--accent);
+            color: #1e1b16;
+        }
+
+        .contact .btn--ghost {
+            border-color: rgba(248, 250, 252, 0.8);
+            color: #f8fafc;
+        }
+
+        .qr-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.7));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+        
+        .qr-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .qr-box {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 24px;
+            background: #ffffff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-weight: 600;
+            box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.1), 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 2px solid #e2e8f0;
+            transition: transform 0.4s ease;
+        }
+        
+        .qr-card:hover .qr-box {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: #0b1320;
+            color: rgba(248, 250, 252, 0.7);
+            padding: 26px 0;
+        }
+
+        .footer__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 14px;
+            font-size: 1.1rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .hero__grid,
+            .split,
+            .contact__grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section__header--split {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav__links,
+            .nav__cta {
+                display: none;
+            }
+
+            .nav__toggle {
+                display: inline-flex;
+            }
+
+            .nav__inner {
+                justify-content: space-between;
+                padding: 14px 0;
+            }
+
+            .hero {
+                padding-top: 88px;
+                padding-bottom: 74px;
+            }
+
+            .hero__content {
+                text-align: center;
+            }
+
+            .hero__actions {
+                justify-content: center;
+            }
+
+            .hero__meta {
+                justify-content: center;
+            }
+
+            .photo {
+                height: 480px;
+                max-width: 400px;
+                margin: 0 auto;
+                border-radius: 200px 200px 20px 20px;
+            }
+            .photo img {
+                border-radius: 200px 200px 20px 20px;
+            }
+
+            .info-card {
+                max-width: 500px;
+                margin: -40px auto 0;
+            }
+
+            .value-box { gap: 40px; }
+        }
+
+        @media (max-width: 600px) {
+            .value-box { grid-template-columns: 1fr; gap: 30px; }
+            .info-list { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .brand { font-size: 1.2rem; }
+            .section { padding: 60px 0; }
+            .hero__title { margin-bottom: 16px; font-size: 2.2rem; }
+            
+            .photo {
+                height: 380px;
+                border-radius: 180px 180px 20px 20px;
+            }
+            .photo img {
+                border-radius: 180px 180px 20px 20px;
+            }
+
+            .hero__actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .chip {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .timeline { padding-left: 18px; }
+            .timeline__dot { left: -28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="nav" id="siteNav">
+        <div class="container nav__inner">
+            <a class="brand" href="#beranda" aria-label="Kembali ke beranda">Rahmat <span>Hidayat</span></a>
+            <nav class="nav__links" aria-label="Navigasi utama">
+                <a href="#tentang">Tentang</a>
+                <a href="#pendidikan">Pendidikan</a>
+                <a href="#pengalaman">Organisasi</a>
+                <a href="#proyek">Proyek</a>
+                <a href="#testimoni">Testimoni</a>
+            </nav>
+            <a class="btn btn--solid nav__cta" href="#kontak">Hubungi</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+                Menu <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="nav__mobile" id="mobileMenu" hidden>
+            <div class="container nav__mobile-inner">
+                <a class="nav__mobile-link" href="#tentang">Tentang</a>
+                <a class="nav__mobile-link" href="#pendidikan">Pendidikan</a>
+                <a class="nav__mobile-link" href="#pengalaman">Organisasi</a>
+                <a class="nav__mobile-link" href="#proyek">Proyek</a>
+                <a class="nav__mobile-link" href="#testimoni">Testimoni</a>
+                <a class="btn btn--solid nav__mobile-cta" href="#kontak">Hubungi</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="beranda">
+            <div class="container hero__grid">
+                <div class="hero__content">
+                    <p class="eyebrow reveal">Portofolio 2026</p>
+                    <h1 class="hero__title reveal">Rahmat Hidayat</h1>
+                    <p class="lead reveal">
+                        Mahasiswa S1 Ekonomi Islam di UIN Alauddin Makassar (2023–sekarang). Aktif berorganisasi dan fokus pada komunikasi, humas, serta pengembangan media.
+                    </p>
+                    <div class="hero__actions reveal">
+                        <a class="btn btn--solid" href="cv-rahmat-hidayat.pdf" download>Unduh CV</a>
+                        <a class="btn btn--ghost" href="#proyek">Lihat Proyek</a>
+                    </div>
+                    <div class="hero__meta reveal">
+                        <span class="chip"><i class="fas fa-map-marker-alt"></i>Tomoni, Sulawesi Selatan</span>
+                        <span class="chip"><i class="fas fa-book-open"></i>Ekonomi Islam</span>
+                        <span class="chip"><i class="fas fa-pen-nib"></i>Canva</span>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <div class="photo reveal">
+                        <img src="buki.jpeg" alt="Rahmat Hidayat" />
+                        <div class="photo__badge">Foto Profil</div>
+                        <div class="photo__initials">RH</div>
+                        <div class="photo__hint">Tambahkan pas foto ke src=""</div>
+                    </div>
+                    <div class="info-card reveal">
+                        <h3>Ringkas Profil</h3>
+                        <p>Terorganisir, komunikatif, dan terbiasa mengelola kebutuhan humas/advokasi serta media organisasi.</p>
+                        <div class="info-list">
+                            <div>
+                                <span>Jurusan</span>
+                                <strong>Ekonomi Islam</strong>
+                            </div>
+                            <div>
+                                <span>Lahir</span>
+                                <strong>19 Maret 2005</strong>
+                            </div>
+                            <div>
+                                <span>Domisili</span>
+                                <strong>Tomoni</strong>
+                            </div>
+                            <div>
+                                <span>Agama</span>
+                                <strong>Islam</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tentang" class="section">
+            <div class="container split">
+                <div class="section__header">
+                    <p class="eyebrow">Tentang Saya</p>
+                    <h2 class="section__title">Mahasiswa Ekonomi Islam yang aktif berorganisasi.</h2>
+                </div>
+                <div class="section__body">
+                    <p>Mahasiswa S1 Ekonomi Islam di UIN Alauddin Makassar (2023–sekarang). Saya terbiasa bekerja secara sistematis, cepat belajar, dan berkomitmen terhadap integritas dalam setiap tugas.</p>
+                    <p>Saya juga aktif dalam organisasi kampus dan fokus pada bidang komunikasi, humas/advokasi, serta pengembangan media.</p>
+                    <div class="value-box">
+                        <div>
+                            <h4>Biodata diri</h4>
+                            <ul>
+                                <li><strong>Nama</strong>: Rahmat Hidayat</li>
+                                <li><strong>Tempat/Tgl Lahir</strong>: Tomoni, 19 Maret 2005</li>
+                                <li><strong>Jenis Kelamin</strong>: Laki-laki</li>
+                                <li><strong>Agama</strong>: Islam</li>
+                                <li><strong>Alamat</strong>: Jln. Ekonomi, Desa, Bangun Jaya, Kec. Tomoni, Kab. Luwu Timur</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Kontak & kemampuan</h4>
+                            <ul>
+                                <li><strong>No. HP</strong>: 082271016795</li>
+                                <li><strong>Email</strong>: rahmathidayaat193@gmail.com</li>
+                                <li><strong>Skill</strong>: Canva, Capcut, MS Office</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pendidikan" class="section section--alt">
+            <div class="container">
+                <div class="section__header centered">
+                    <p class="eyebrow">Akademiik</p>
+                    <h2 class="section__title">Riwayat Pendidikan</h2>
+                    <p class="section__note">Jejak pendidikan yang membentuk fondasi keilmuan dan karakter.</p>
+                </div>
+                <ol class="timeline">
+                    <li class="timeline__item">
+                        <span class="timeline__dot"></span>
+                        <div class="timeline__content">
+                            <div class="timeline__title">S1 UIN ALAUDDIN MAKASSAR</div>
+                            <div class="timeline__meta">Ekonomi Islam (2023-Sekarang)</div>
+                            <p>Perjalanan akademik pada bidang ekonomi syariah, keuangan Islam, dan penguatan analisis.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item">
+                        <span class="timeline__dot"></span>
+                        <div class="timeline__content">
+                            <div class="timeline__title">MA Al-Ikhlas Ujung Bone</div>
+                            <div class="timeline__meta">2020–2023</div>
+                            <p>Penguatan disiplin, kepemimpinan, dan wawasan keislaman.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item">
+                        <span class="timeline__dot"></span>
+                        <div class="timeline__content">
+                            <div class="timeline__title">MTs Al-Ikhlas Ujung Bone</div>
+                            <div class="timeline__meta">2017–2020</div>
+                            <p>Fondasi akademik dan pembentukan karakter.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item">
+                        <span class="timeline__dot"></span>
+                        <div class="timeline__content">
+                            <div class="timeline__title">SDN 175 Kawarasan</div>
+                            <div class="timeline__meta">2011–2017</div>
+                            <p>Dasar pembelajaran dan kebiasaan belajar yang konsisten.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item">
+                        <span class="timeline__dot"></span>
+                        <div class="timeline__content">
+                            <div class="timeline__title">TK Al-Anbiya</div>
+                            <div class="timeline__meta">2010</div>
+                            <p>Masa awal pembentukan karakter dan kesiapan belajar.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="pengalaman" class="section">
+            <div class="container">
+                <div class="section__header section__header--split">
+                    <div>
+                        <p class="eyebrow">Organisasi</p>
+                        <h2 class="section__title">Riwayat Organisasi</h2>
+                    </div>
+                    <p class="section__note">Peran dan amanah yang pernah saya jalankan.</p>
+                </div>
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card__icon"><i class="fas fa-bullhorn"></i></div>
+                        <h3>PMII Rayon Ekonomi dan Bisnis Islam</h3>
+                        <p class="card__meta">[Sekertaris Umum] Masa Khidmat 2026-2027</p>
+                        <p>Mengkoordinasikan fungsi administrasi, kesekretariatan, dan mendukung kelancaran seluruh roda organisasi.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h3>Himpunan Mahasiswa Jurusan Ekonomi Islam</h3>
+                        <p class="card__meta">[Wakil Sekertaris Umum 1] Periode 2026</p>
+                        <p>Mendukung administrasi, dokumentasi, dan koordinasi internal untuk kelancaran program kerja.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon"><i class="fas fa-bullhorn"></i></div>
+                        <h3>Himpunan Mahasiswa Jurusan Ekonomi Islam</h3>
+                        <p class="card__meta">[Wakabid Humas dan Advokasi] Periode 2025</p>
+                        <p>Mendukung komunikasi organisasi, koordinasi informasi, serta pendampingan kebutuhan advokasi.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon"><i class="fas fa-photo-film"></i></div>
+                        <h3>PMII Rayon Ekonomi dan Bisnis Islam</h3>
+                        <p class="card__meta">[Wakabid Humas dan Pengembangan Media] Masa Khidmat 2024-2025</p>
+                        <p>Mengelola kebutuhan komunikasi, publikasi, dan pengembangan media untuk kegiatan rayon.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section section--alt">
+            <div class="container">
+                <div class="section__header centered">
+                    <p class="eyebrow">Keterampilan</p>
+                    <h2 class="section__title">Kemampuan</h2>
+                    <p class="section__note">Keterampilan yang saya gunakan untuk mendukung kegiatan dan publikasi.</p>
+                </div>
+                <div class="badge-grid">
+                    <span class="badge">Canva</span>
+                    <span class="badge">Capcut</span>
+                    <span class="badge">Microsoft Word</span>
+                    <span class="badge">Microsoft Excel</span>
+                    <span class="badge">Microsoft PowerPoint</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyek" class="section">
+            <div class="container">
+                <div class="section__header section__header--split">
+                    <div>
+                        <p class="eyebrow">Portofolio</p>
+                        <h2 class="section__title">Proyek Pilihan</h2>
+                    </div>
+                </div>
+                <div class="card-grid">
+                    <article class="card card--accent">
+                        <div class="card__tag">Studi Kasus</div>
+                        <h3>Analisis Pembiayaan Mikro</h3>
+                        <p>Ringkasan singkat tentang pendekatan analisis kelayakan dan mitigasi risiko.</p>
+                        <a class="card__link" href="#">Lihat ringkas</a>
+                    </article>
+                    <article class="card card--accent">
+                        <div class="card__tag">Program UMKM</div>
+                        <h3>Template Pencatatan Keuangan</h3>
+                        <p>Model pencatatan sederhana untuk pelaku usaha kecil dan monitoring arus kas.</p>
+                        <a class="card__link" href="#">Lihat ringkas</a>
+                    </article>
+                    <article class="card card--accent">
+                        <div class="card__tag">Kajian</div>
+                        <h3>Literasi Keuangan Syariah</h3>
+                        <p>Ringkasan materi dan modul edukasi keuangan syariah untuk masyarakat.</p>
+                        <a class="card__link" href="#">Lihat ringkas</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimoni" class="section section--alt">
+            <div class="container">
+                <div class="section__header centered">
+                    <p class="eyebrow">Testimoni</p>
+                    <h2 class="section__title">Apa kata mereka</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <article class="testimonial">
+                        <p>"Rahmat bekerja dengan rapi, disiplin, dan mampu menyelesaikan tugas tepat waktu."</p>
+                        <div class="testimonial__author">
+                            <strong>Prof. DR. Andi Fauzan Alwan, S.Kom., M.Kom., Ph.D.</strong>
+                            <span>Dosen Pembimbing</span>
+                        </div>
+                    </article>
+                    <article class="testimonial">
+                        <p>"Komunikasinya jelas dan teliti saat menyusun laporan serta materi edukasi."</p>
+                        <div class="testimonial__author">
+                            <strong>Bustan, S.H.</strong>
+                            <span>Atasan Magang</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="section contact">
+            <div class="container contact__grid">
+                <div>
+                    <p class="eyebrow">Kontak</p>
+                    <h2 class="section__title">Mari terhubung</h2>
+                    <p class="section__note">Terbuka untuk kolaborasi, diskusi profesional, dan peluang karier.</p>
+                    <div class="contact__list">
+                        <a href="mailto:rahmathidayaat193@gmail.com"><i class="fas fa-envelope"></i>rahmathidayaat193@gmail.com</a>
+                        <a href="https://wa.me/6282271016795" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i>082271016795</a>
+                        <a href="https://www.instagram.com/_rahmathidayaat?igsh=MThjd2VxaW43Y3cxaw==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i>@_rahmathidayaat</a>
+                        <a href="https://www.tiktok.com/@19.matt_?_r=1&_t=ZS-95zdDw53IbQ" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i>@19.matt_</a>
+                        <span><i class="fas fa-map-marker-alt"></i>Jln. Ekonomi, Desa, Bangun Jaya, Kec. Tomoni, Kab. Luwu Timur</span>
+                    </div>
+                    <div class="contact__actions">
+                        <a class="btn btn--solid" href="cv-rahmat-hidayat.pdf" download>Unduh CV</a>
+                        <a class="btn btn--ghost" href="#beranda">Kembali ke atas</a>
+                    </div>
+                </div>
+                <div class="qr-card">
+                    <div class="qr-box">
+                        <span>QR WA</span>
+                    </div>
+                    <p>Scan untuk WhatsApp</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>2026 Rahmat Hidayat. All rights reserved.</p>
+            <div class="footer__social">
+                <a href="https://www.tiktok.com/@19.matt_?_r=1&_t=ZS-95zdDw53IbQ" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/_rahmathidayaat?igsh=MThjd2VxaW43Y3cxaw==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/6282271016795" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const toggle = document.querySelector(".nav__toggle");
+            const menu = document.getElementById("mobileMenu");
+
+            if (!toggle || !menu) return;
+
+            const closeMenu = () => {
+                if (menu.hasAttribute("hidden")) return;
+                menu.setAttribute("hidden", "");
+                toggle.setAttribute("aria-expanded", "false");
+            };
+
+            const openMenu = () => {
+                if (!menu.hasAttribute("hidden")) return;
+                menu.removeAttribute("hidden");
+                toggle.setAttribute("aria-expanded", "true");
+            };
+
+            toggle.addEventListener("click", () => {
+                const isOpen = !menu.hasAttribute("hidden");
+                if (isOpen) closeMenu();
+                else openMenu();
+            });
+
+            menu.addEventListener("click", (event) => {
+                const target = event.target;
+                if (target && target.closest("a")) closeMenu();
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") closeMenu();
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 900) closeMenu();
+            });
+
+            // --- Scroll Animations & Active Nav Link ---
+            const revealElements = document.querySelectorAll(".reveal");
+            const navLinks = document.querySelectorAll(".nav__links a");
+            const sections = document.querySelectorAll("section[id]");
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("in-view");
+                        // Optional: unobserve after revealing to save resources
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute("id");
+                        navLinks.forEach(link => {
+                            link.classList.remove("active");
+                            if (link.getAttribute("href") === `#${id}`) {
+                                link.classList.add("active");
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => navObserver.observe(section));
+
+            // --- Orb Mouse Follow ---
+            const orbs = document.querySelectorAll('.bg-orb');
+            if (orbs.length > 0) {
+                document.addEventListener('mousemove', (e) => {
+                    const { clientX, clientY } = e;
+                    const x = (clientX / window.innerWidth) * 100;
+                    const y = (clientY / window.innerHeight) * 100;
+
+                    // Apply a subtle parallax effect
+                    if (orbs[0]) {
+                        orbs[0].style.transform = `translate(-${x / 3}%, -${y / 3}%)`;
+                    }
+                    if (orbs[1]) {
+                        orbs[1].style.transform = `translate(${x / 5}%, ${y / 5}%)`;
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
